@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>เกี่ยวกับ Nawee.R — Video Editor &amp; Motion Designer</title>
+
+<!-- ============ FAVICON ============ -->
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+<!-- ============ OPEN GRAPH ============ -->
+<!-- ← สำคัญ: og:url และ og:image ต้องเป็น URL เต็ม เปลี่ยนเป็นโดเมนจริงหลัง deploy ขึ้น GitHub Pages แล้ว -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content="เกี่ยวกับ Nawee.R — Video Editor & Motion Designer" />
+<meta property="og:description" content="โปรไฟล์ ประสบการณ์ เรซูเม่ และช่องทางติดต่อจ้างงานของ Nawee.R" />
+<meta property="og:image" content="https://your-username.github.io/your-repo/assets/og-image-placeholder.png" />
+<meta property="og:url" content="https://your-username.github.io/your-repo/about.html" />
+<meta name="twitter:card" content="summary_large_image" />
+
+<!-- ============ ANALYTICS (ยังไม่เปิดใช้งาน — ดูคำอธิบายเต็มใน index.html) ============ -->
+<!-- ตัวเลือก 1: Google Analytics (GA4)
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XXXXXXXXXX');
+</script>
+-->
+<!-- ตัวเลือก 2: Plausible
+<script defer data-domain="yourdomain.com" src="https://plausible.io/js/script.js"></script>
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body class="has-scroll-rail">
+
+<!-- ============ NAV (เหมือนกันทั้ง 2 หน้า) ============ -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo" data-th="Nawee.R" data-en="Nawee.R">Nawee.R</a>
+
+    <nav class="nav-links">
+      <a href="index.html" class="nav-link" data-th="ผลงาน" data-en="Portfolio"></a>
+      <a href="about.html" class="nav-link is-current" data-th="เกี่ยวกับ" data-en="About"></a>
+    </nav>
+
+    <div class="nav-right">
+      <button class="icon-btn" id="copyLinkBtn" aria-label="Copy link" title="Copy link">
+        <span id="copyLinkIcon">🔗</span>
+      </button>
+
+      <button class="lang-toggle" id="langToggle" aria-label="Switch language">
+        <span class="lang-opt is-active" data-lang="th">TH</span>
+        <span class="lang-sep">/</span>
+        <span class="lang-opt" data-lang="en">EN</span>
+      </button>
+
+      <!-- สถานะตอบกลับแบบย่อ อยู่ข้างปุ่ม CTA เสมอ เพราะนาวบาร์ sticky -->
+      <div class="availability-compact" id="navAvailability"></div>
+
+      <div class="nav-cta">
+        <button class="btn btn-ghost" id="navResumeBtn">
+          <span class="btn-icon">📄</span><span data-th="ดูเรซูเม่" data-en="Resume"></span>
+        </button>
+        <!-- เปิดฟอร์มขอจ้างงานแบบ modal ผ่าน JS (ดู about.js: openHireModal) -->
+        <a href="#" class="btn btn-solid" id="navHireBtn">
+          <span class="btn-icon">💬</span><span data-th="จ้างงานฟรีแลนซ์" data-en="Hire Me"></span>
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ แถบสกรับเบอร์แนวตั้ง (ไล่เติมตามตำแหน่งเลื่อน สไตล์ไทม์ไลน์ตัดต่อ) ============ -->
+<div class="scroll-rail" aria-hidden="true">
+  <div class="scroll-rail-track">
+    <div class="scroll-rail-fill" id="scrollRailFill"></div>
+  </div>
+  <span class="scroll-rail-time mono" id="scrollRailTime">00:00</span>
+</div>
+
+<main id="top">
+
+  <!-- ============ DOSSIER ============ -->
+  <section class="dossier">
+    <div class="contact-strip reveal" id="contactStrip"></div>
+
+    <!-- EXHIBIT 01 — PROFILE -->
+    <div class="exhibit reveal" id="exhibitProfile">
+      <div class="exhibit-tag mono" data-th="เอกสาร 01 — โปรไฟล์" data-en="EXHIBIT 01 — PROFILE"></div>
+      <div class="profile-card">
+        <div class="profile-avatar" id="profileAvatar">NR</div>
+        <div class="profile-body">
+          <h3 class="profile-name" id="profileName">Nawee.R</h3>
+          <p class="profile-role" id="profileRole" data-th data-en></p>
+          <p class="profile-bio" id="profileBio" data-th data-en></p>
+          <div class="profile-tags" id="profileTags"></div>
+
+          <!-- โปรแกรมที่ใช้ทำงาน สไตล์ไอคอนบน Dock -->
+          <p class="tool-dock-label mono" data-th="เครื่องมือที่ใช้" data-en="Tools I use"></p>
+          <div class="tool-dock" id="toolDock"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXHIBIT 02 — TIMELINE -->
+    <div class="exhibit reveal" id="exhibitTimeline">
+      <div class="exhibit-tag mono" data-th="เอกสาร 02 — ประสบการณ์" data-en="EXHIBIT 02 — TIMELINE"></div>
+      <div class="timeline" id="timelineList"></div>
+    </div>
+
+    <!-- EXHIBIT 03 — RESUME PDF (แยกจาก Dossier ที่สวยงาม ตั้งใจให้ดูเรียบ/เป็นทางการ) -->
+    <div class="exhibit reveal" id="exhibitResume">
+      <div class="exhibit-tag mono" data-th="เอกสาร 03 — เรซูเม่" data-en="EXHIBIT 03 — CREDENTIALS"></div>
+      <div class="resume-card">
+        <div class="resume-icon mono">PDF</div>
+        <div class="resume-info">
+          <p class="resume-name" id="resumeName"></p>
+          <p class="resume-note" id="resumeNote"></p>
+        </div>
+        <button class="btn btn-solid" id="resumeViewBtn">
+          <span class="btn-icon">📄</span>
+          <span data-th="ดูเรซูเม่" data-en="View Resume"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- EXHIBIT 04 — คลิปแนะนำตัว/สัมภาษณ์ (ปุ่มกดเท่านั้น ไม่โชว์เป็นวิดีโอ ไม่ auto-play ไม่ปนกับผลงาน) -->
+    <div class="exhibit reveal" id="exhibitInterview">
+      <div class="exhibit-tag mono" data-th="เอกสาร 04 — คลิปสัมภาษณ์" data-en="EXHIBIT 04 — SCREENING"></div>
+      <div class="interview-card">
+        <div class="interview-body">
+          <span class="interview-flag mono" id="interviewFlag" data-th data-en></span>
+          <h3 class="interview-title" id="interviewTitle" data-th data-en></h3>
+          <p class="interview-desc" id="interviewDesc" data-th data-en></p>
+          <button class="btn btn-solid interview-play-btn" id="interviewPlay">
+            <span class="btn-icon">🎬</span>
+            <span data-th="อยากรู้จักผมมากขึ้น? ดูคลิปสัมภาษณ์" data-en="Want to know me better? Watch the clip"></span>
+            <span class="card-badge mono" id="interviewDuration"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXHIBIT 05 — รีวิวลูกค้า (ซ่อนอัตโนมัติถ้ายังไม่มีข้อมูลใน data.js) -->
+    <div class="exhibit reveal" id="exhibitTestimonials">
+      <div class="exhibit-tag mono" data-th="เอกสาร 05 — รีวิวลูกค้า" data-en="EXHIBIT 05 — TESTIMONY"></div>
+      <div class="testimonial-grid" id="testimonialGrid"></div>
+    </div>
+
+    <!-- ปุ่มคู่ CTA ซ้ำท้าย Dossier -->
+    <div class="dossier-cta reveal" id="hire">
+      <p class="mono eyebrow" data-th="พร้อมร่วมงานกันไหม" data-en="Ready to work together?"></p>
+      <div class="dossier-cta-buttons">
+        <button class="btn btn-ghost" id="dossierResumeBtn">
+          <span class="btn-icon">📄</span>
+          <span data-th="ดูเรซูเม่" data-en="Resume"></span>
+        </button>
+        <a href="#" class="btn btn-solid" id="dossierHireBtn">
+          <span class="btn-icon">💬</span>
+          <span data-th="จ้างงานฟรีแลนซ์" data-en="Hire Me"></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ LIGHTBOX (สำหรับคลิปสัมภาษณ์ + งานที่รีวิวพูดถึง) ============ -->
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
+  <div class="lightbox-box">
+    <div class="lightbox-inner" id="lightboxInner"></div>
+    <div class="lightbox-actions" id="lightboxActions"></div>
+  </div>
+</div>
+
+<!-- ============ RESUME MODAL (ดูอย่างเดียวในนี้ + ปุ่มดาวน์โหลดแยกต่างหาก) ============ -->
+<div class="modal-overlay" id="resumeModal" aria-hidden="true">
+  <div class="modal-panel modal-panel--resume">
+    <button class="modal-close" id="resumeModalClose" aria-label="Close">&times;</button>
+    <div class="modal-header modal-header--resume">
+      <div>
+        <p class="eyebrow mono" data-th="เรซูเม่" data-en="Resume"></p>
+        <h2 class="modal-title" id="resumeModalTitle" data-th data-en></h2>
+      </div>
+      <a class="btn btn-solid" id="resumeDownloadBtn" href="#" download>
+        <span class="btn-icon">⬇</span>
+        <span data-th="ดาวน์โหลด PDF" data-en="Download PDF"></span>
+      </a>
+    </div>
+    <iframe class="resume-frame" id="resumeFrame" title="Resume PDF"></iframe>
+  </div>
+</div>
+
+<!-- ============ HIRE MODAL ============ -->
+<div class="modal-overlay" id="hireModal" aria-hidden="true">
+  <div class="modal-panel">
+    <button class="modal-close" id="hireModalClose" aria-label="Close">&times;</button>
+
+    <div class="modal-header">
+      <p class="eyebrow mono" data-th="แบบฟอร์มขอจ้างงาน" data-en="Hire Request"></p>
+      <h2 class="modal-title" data-th="เริ่มงานกันเลย" data-en="Let's get started"></h2>
+    </div>
+
+    <div class="availability-badge" id="modalAvailability"></div>
+
+    <!-- แสดงเฉพาะตอนลูกค้ากด "จ้างงานสไตล์นี้" มาจากผลงานชิ้นใดชิ้นหนึ่ง -->
+    <div class="form-referenced" id="referencedWorkBadge" style="display:none;">
+      <span class="mono" data-th="อ้างอิงจากผลงาน" data-en="Referencing work"></span>
+      <span id="referencedWorkLabel"></span>
+      <button type="button" class="form-referenced-clear" id="referencedWorkClear" aria-label="Clear reference">&times;</button>
+    </div>
+
+    <form id="hireForm" novalidate>
+      <div class="form-row">
+        <label class="form-label mono" data-th="ชื่อลูกค้า" data-en="Your name"></label>
+        <input class="form-input" type="text" id="fieldClientName" name="clientName" required />
+      </div>
+
+      <div class="form-row">
+        <label class="form-label mono" data-th="ช่องทางติดต่อกลับ" data-en="Preferred contact method"></label>
+        <div class="contact-toggle" id="contactToggle"></div>
+        <input class="form-input" type="email" id="fieldContactValue" name="contactValue" required />
+      </div>
+
+      <div class="form-row">
+        <label class="form-label mono" data-th="งบประมาณโดยประมาณ" data-en="Approximate budget"></label>
+        <select class="form-input" id="fieldBudget" name="budget" required></select>
+      </div>
+
+      <div class="form-row">
+        <label class="form-label mono" data-th="กำหนดส่งงานที่ต้องการ" data-en="Desired deadline"></label>
+        <input class="form-input" type="date" id="fieldDeadline" name="deadline" />
+      </div>
+
+      <div class="form-row">
+        <label class="form-label mono" data-th="บรีฟงาน" data-en="Project brief"></label>
+        <textarea class="form-input form-textarea" id="fieldBrief" name="brief" rows="4" required
+          data-placeholder-th="เล่าคร่าวๆ ว่าอยากได้งานแบบไหน ใช้ที่ไหน กลุ่มเป้าหมายคือใคร"
+          data-placeholder-en="Briefly describe what you need, where it'll be used, and who it's for"></textarea>
+      </div>
+
+      <div class="form-row">
+        <label class="form-label mono" data-th="ลิงก์ตัวอย่างอ้างอิง (ถ้ามี)" data-en="Reference link (optional)"></label>
+        <input class="form-input" type="url" id="fieldReferenceLink" name="referenceLink" placeholder="https://..." />
+      </div>
+
+      <!-- ฟิลด์ซ่อน: เติมอัตโนมัติจากปุ่ม "จ้างงานสไตล์นี้" ในผลงาน (หรือจากลิงก์ ?ref=... ที่มาจาก index.html) -->
+      <input type="hidden" id="fieldReferencedWork" name="referencedWork" value="" />
+
+      <!-- Honeypot กันสแปม (ห้ามลบ) — คนจริงมองไม่เห็นฟิลด์นี้ ถ้ามีค่ามาแปลว่าเป็นบอท ระบบจะเงียบไม่ส่งข้อมูล -->
+      <div class="honeypot-field" aria-hidden="true">
+        <label for="fieldCompanyWebsite">Company website</label>
+        <input type="text" id="fieldCompanyWebsite" name="companyWebsite" tabindex="-1" autocomplete="off" />
+      </div>
+
+      <label class="consent-row">
+        <input type="checkbox" id="fieldConsent" name="consent" required />
+        <span data-th="ข้อมูลนี้ใช้เพื่อติดต่อกลับเรื่องงานนี้เท่านั้น ไม่ใช้เพื่อวัตถุประสงค์อื่น"
+              data-en="This info is used only to contact you about this project — nothing else."></span>
+      </label>
+
+      <button type="submit" class="btn btn-solid form-submit" id="hireSubmitBtn">
+        <span data-th="ส่งคำขอจ้างงาน" data-en="Send Request"></span>
+      </button>
+
+      <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="common.js"></script>
+<script src="about.js"></script>
+</body>
+</html>

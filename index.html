@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nawee.R — Video Editor &amp; Motion Designer</title>
+
+<!-- ============ FAVICON ============ -->
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+<!-- ============ OPEN GRAPH (สำหรับตอนแชร์ลิงก์ไป LINE/Facebook) ============ -->
+<!-- ← สำคัญ: og:url และ og:image ต้องเป็น URL เต็ม (มี https://... นำหน้า) เปลี่ยนเป็นโดเมนจริงหลัง deploy ขึ้น GitHub Pages แล้ว -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Nawee.R — Video Editor & Motion Designer" />
+<meta property="og:description" content="พอร์ตโฟลิโองานตัดต่อวิดีโอ โมชั่นกราฟิก กราฟิกดีไซน์ 3D และสไตล์ภาพ โดย Nawee.R" />
+<meta property="og:image" content="https://your-username.github.io/your-repo/assets/og-image-placeholder.png" />
+<meta property="og:url" content="https://your-username.github.io/your-repo/" />
+<meta name="twitter:card" content="summary_large_image" />
+
+<!-- ============ ANALYTICS (ยังไม่เปิดใช้งาน — เลือกใช้อย่างใดอย่างหนึ่ง แล้วลบเครื่องหมายคอมเมนต์ออก ใส่ ID ของตัวเอง) ============ -->
+<!-- ตัวเลือก 1: Google Analytics (GA4)
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XXXXXXXXXX');
+</script>
+-->
+<!-- ตัวเลือก 2: Plausible (เบากว่า เป็นมิตรกับความเป็นส่วนตัวกว่า ไม่ต้องมี cookie banner)
+<script defer data-domain="yourdomain.com" src="https://plausible.io/js/script.js"></script>
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- preload ฟอนต์ไว้ล่วงหน้า กันฟอนต์กระพริบตอนสลับหน้า (URL ต้องเหมือนกับ <link rel="stylesheet"> ด้านล่างเป๊ะๆ ทั้ง 2 หน้า) -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ============ NAV (เหมือนกันทั้ง 2 หน้า เชื่อมกันตรงนี้) ============ -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo" data-th="Nawee.R" data-en="Nawee.R">Nawee.R</a>
+
+    <nav class="nav-links">
+      <a href="index.html" class="nav-link is-current" data-th="ผลงาน" data-en="Portfolio"></a>
+      <a href="about.html" class="nav-link" data-th="เกี่ยวกับ" data-en="About"></a>
+    </nav>
+
+    <div class="nav-right">
+      <!-- ปุ่มคัดลอกลิงก์เว็บแบบไว -->
+      <button class="icon-btn" id="copyLinkBtn" aria-label="Copy link" title="Copy link">
+        <span id="copyLinkIcon">🔗</span>
+      </button>
+
+      <button class="lang-toggle" id="langToggle" aria-label="Switch language">
+        <span class="lang-opt is-active" data-lang="th">TH</span>
+        <span class="lang-sep">/</span>
+        <span class="lang-opt" data-lang="en">EN</span>
+      </button>
+
+      <!-- สถานะตอบกลับแบบย่อ อยู่ข้างปุ่ม CTA เสมอ เพราะนาวบาร์ sticky -->
+      <div class="availability-compact" id="navAvailability"></div>
+
+      <div class="nav-cta">
+        <!-- ทั้งสองปุ่มพาไปหน้า about.html (Dossier+ติดต่อ) เพราะฟอร์ม/เรซูเม่ย้ายไปอยู่ที่นั่นแล้ว -->
+        <button class="btn btn-ghost" id="navResumeBtn">
+          <span class="btn-icon">📄</span><span data-th="ดูเรซูเม่" data-en="Resume"></span>
+        </button>
+        <a href="about.html#hire" class="btn btn-solid">
+          <span class="btn-icon">💬</span><span data-th="จ้างงานฟรีแลนซ์" data-en="Hire Me"></span>
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO = DEMO REEL ============ -->
+  <section class="hero" id="hero">
+    <div class="hero-media" id="heroMedia">
+      <div class="hero-poster">
+        <div class="hero-poster-glow"></div>
+      </div>
+      <button class="hero-play" id="heroPlay" aria-label="Play demo reel">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+      </button>
+    </div>
+
+    <div class="hero-content">
+      <h1 class="hero-title" id="heroTitle">DEMO REEL</h1>
+      <p class="hero-sub" data-th="งานพูดแทนตัวเอง — ไม่มีเสียงพูด มีแต่ผลงาน"
+                          data-en="The work speaks for itself — no narration, just the cuts."></p>
+
+      <div class="scrub-bar" aria-hidden="true">
+        <div class="scrub-track">
+          <div class="scrub-fill" id="scrubFill"></div>
+        </div>
+        <div class="scrub-time mono">
+          <span id="scrubCurrent">00:00</span>
+          <span class="scrub-total" id="scrubTotal">00:52</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EDITOR'S PICK ============ -->
+  <section class="row-section" id="editorsPickSection">
+    <div class="row-header" id="editorsPickHeader"></div>
+    <div class="contact-grid" id="editorsPickRow"></div>
+  </section>
+
+  <!-- ============ TAB BAR (สไตล์แทร็กไทม์ไลน์ตัดต่อ) ============ -->
+  <nav class="tab-bar" id="tabBar">
+    <button class="tab-btn is-active" data-tab="video">
+      <span class="tab-swatch"></span>
+      <span class="mono tab-num">V1</span>
+      <span data-th="วิดีโอ" data-en="Video"></span>
+    </button>
+    <button class="tab-btn" data-tab="motion">
+      <span class="tab-swatch"></span>
+      <span class="mono tab-num">V2</span>
+      <span data-th="โมชั่นกราฟิก" data-en="Motion Graphics"></span>
+    </button>
+    <button class="tab-btn" data-tab="graphic">
+      <span class="tab-swatch"></span>
+      <span class="mono tab-num">V3</span>
+      <span data-th="กราฟิกดีไซน์" data-en="Graphic Design"></span>
+    </button>
+    <button class="tab-btn" data-tab="3d">
+      <span class="tab-swatch"></span>
+      <span class="mono tab-num">V4</span>
+      <span data-th="3D" data-en="3D"></span>
+    </button>
+    <button class="tab-btn" data-tab="photo">
+      <span class="tab-swatch"></span>
+      <span class="mono tab-num">V5</span>
+      <span data-th="สไตล์ภาพ" data-en="Photo Style"></span>
+    </button>
+  </nav>
+
+  <!-- ============ TAB PANELS ============ -->
+  <section class="tab-panel is-active" id="panel-video">
+    <div id="videoZones"></div>
+  </section>
+
+  <section class="tab-panel" id="panel-motion">
+    <div class="row-section">
+      <div class="contact-grid" id="motionRow"></div>
+    </div>
+  </section>
+
+  <section class="tab-panel" id="panel-graphic">
+    <div class="row-section">
+      <div class="contact-grid" id="graphicGrid"></div>
+    </div>
+  </section>
+
+  <section class="tab-panel" id="panel-3d">
+    <div class="row-section">
+      <div class="contact-grid" id="threeDRow"></div>
+    </div>
+  </section>
+
+  <section class="tab-panel" id="panel-photo">
+    <div class="row-section">
+      <div class="contact-grid" id="photoGrid"></div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER สั้นๆ ชวนไปหน้า About ============ -->
+  <footer class="site-footer">
+    <p data-th="อยากรู้จักผมมากขึ้น หรือดูเรซูเม่/รีวิวลูกค้า?" data-en="Want to know more, or see my resume/reviews?"></p>
+    <a href="about.html" class="btn btn-ghost">
+      <span data-th="ไปหน้าเกี่ยวกับผม" data-en="Go to About page"></span>
+      <span class="btn-icon">→</span>
+    </a>
+  </footer>
+
+</main>
+
+<!-- ============ LIGHTBOX (สำหรับกดเปิดเต็ม/ภาพนิ่ง) ============ -->
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
+  <div class="lightbox-box">
+    <div class="lightbox-inner" id="lightboxInner"></div>
+    <div class="lightbox-actions" id="lightboxActions"></div>
+  </div>
+</div>
+
+<!-- ============ RESUME MODAL (ดูอย่างเดียวในนี้ + ปุ่มดาวน์โหลดแยกต่างหาก) ============ -->
+<div class="modal-overlay" id="resumeModal" aria-hidden="true">
+  <div class="modal-panel modal-panel--resume">
+    <button class="modal-close" id="resumeModalClose" aria-label="Close">&times;</button>
+    <div class="modal-header modal-header--resume">
+      <div>
+        <p class="eyebrow mono" data-th="เรซูเม่" data-en="Resume"></p>
+        <h2 class="modal-title" id="resumeModalTitle" data-th data-en></h2>
+      </div>
+      <!-- ปุ่มดาวน์โหลด แยกจากการดูในนี้โดยตั้งใจ สำหรับคนที่อยากเก็บไฟล์จริง -->
+      <a class="btn btn-solid" id="resumeDownloadBtn" href="#" download>
+        <span class="btn-icon">⬇</span>
+        <span data-th="ดาวน์โหลด PDF" data-en="Download PDF"></span>
+      </a>
+    </div>
+    <iframe class="resume-frame" id="resumeFrame" title="Resume PDF"></iframe>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="common.js"></script>
+<script src="portfolio.js"></script>
+</body>
+</html>
